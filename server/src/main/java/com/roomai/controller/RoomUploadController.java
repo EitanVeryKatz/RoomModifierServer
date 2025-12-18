@@ -1,4 +1,4 @@
-package com.roomai.server.controller;
+package com.roomai.controller;
 
 import com.roomai.dto.SingleRoomObjectBreakdownResponse;
 import com.roomai.service.PythonAIService;
