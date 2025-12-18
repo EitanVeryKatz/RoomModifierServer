@@ -1,4 +1,4 @@
-package com.roomai.user;
+package com.roomai.db.user;
 
 import jakarta.persistence.*;
 import lombok.Data;
