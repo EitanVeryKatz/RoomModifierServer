@@ -1,4 +1,4 @@
-package com.roomai.db.object;
+package com.roomai.db.furniture;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

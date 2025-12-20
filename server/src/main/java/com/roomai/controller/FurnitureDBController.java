@@ -1,5 +1,5 @@
 package com.roomai.controller;
-import com.roomai.db.object.*;
+import com.roomai.db.furniture.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

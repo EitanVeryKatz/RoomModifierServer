@@ -1,5 +1,6 @@
-package com.roomai.db.object;
+package com.roomai.db.furniture;
 
+import com.roomai.db.room.Room;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -32,4 +33,9 @@ public class FurnitureItem {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> aiMetadata;
+
+    // Link to the room this furniture belongs to (creates roomId FK column)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "roomId")
+    private Room room;
 }

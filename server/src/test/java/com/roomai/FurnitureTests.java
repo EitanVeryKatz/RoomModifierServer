@@ -1,7 +1,7 @@
 package com.roomai;
 
-import com.roomai.db.object.FurnitureItem;
-import com.roomai.db.object.FurnitureItemRepository;
+import com.roomai.db.furniture.FurnitureItem;
+import com.roomai.db.furniture.FurnitureItemRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
