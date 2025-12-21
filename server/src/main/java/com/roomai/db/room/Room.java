@@ -25,4 +25,6 @@ public class Room {
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "roomId") // creates roomId FK column in furniture_items
     private List<FurnitureItem> furniture;
+
+
 }

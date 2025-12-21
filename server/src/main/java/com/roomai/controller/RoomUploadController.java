@@ -17,34 +17,25 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "*") // מאפשר ל-React לגשת לשרת
 public class RoomUploadController {
 
-    private final StringHttpMessageConverter stringHttpMessageConverter;
-
-    @Autowired
     private final RoomRepository roomRepository;
-    private final PythonClientService pythonClientService;
+    private final ImageProcessingEngine pythonClientService;
 
     @PostMapping("/upload")
-    public Room uploadRoom(@RequestParam("file") String file) {
+    public String uploadRoom(@RequestParam("file") String file) {
         String imageUrl = file;//TODO: change to real url
         String FakeUrlForTesting = "http://storage.img";
         imageUrl = FakeUrlForTesting;
         log.info("{}:Received file at {}", imageUrl, java.time.LocalDateTime.now());
         //get imageUrlStringFrom file
-
-
-        if(pythonClientService.startImageProcessing(imageUrl)){
-            saveNewRoomToDb(imageUrl);
-            return roomRepository.getRoomByBackgroundImageUrl(imageUrl).getFirst();
-        }else{
-            log.warn("{}:Failed to save room", imageUrl);
-            return roomRepository.getRoomByBackgroundImageUrl(imageUrl).getFirst();
-        }
-
+        return pythonClientService.startImageProcessing(imageUrl) ? imageUrl : "error";
     }
 
-    private void saveNewRoomToDb(String imageUrl) {
-        Room room = new Room();
-        room.setBackgroundImageUrl(imageUrl);
-        roomRepository.save(room);
+    @PostMapping("/python-callback")
+    private void saveNewRoomToDb(@RequestBody Room response) {
+        //Python generates a Room object with furniture and backgroundImageUrl
+        roomRepository.save(response);
+        log.info("New room created with id: {} at {}", response.getId(), java.time.LocalDateTime.now());
     }
+
+
 }
