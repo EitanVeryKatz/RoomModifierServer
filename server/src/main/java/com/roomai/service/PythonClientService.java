@@ -10,7 +10,6 @@ import org.springframework.web.client.RestClient;
 
 @Slf4j
 @Service // <--- הסבר 1
-@Primary
 public class PythonClientService implements ImageProcessingEngine {
 
     private final RestClient restClient;
